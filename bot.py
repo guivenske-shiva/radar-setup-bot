@@ -8,7 +8,7 @@ CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
 # Modelo Gemini (se precisar trocar no futuro, mude só esta linha)
-GEMINI_MODEL = "gemini-2.0-flash"
+GEMINI_MODEL = "gemini-2.5-flash"
 
 FEEDS = [
     "https://www.adrenaline.com.br/feed/",
@@ -51,7 +51,8 @@ def summarize_with_gemini(title, link):
     )
     payload = {"contents": [{"parts": [{"text": prompt}]}]}
     r = requests.post(url, headers=headers, json=payload, timeout=30)
-    r.raise_for_status()
+    if not r.ok:
+        raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
     data = r.json()
     return data["candidates"][0]["content"]["parts"][0]["text"].strip()
 
@@ -86,7 +87,7 @@ def main():
             try:
                 copy = summarize_with_gemini(title, link)
             except Exception as e:
-                copy = f"{title}\n(Fallback sem IA: erro {type(e).__name__})"
+                copy = f"{title}\n(Fallback sem IA: {e})"
 
             msg = (
                 "RASCUNHO SETUP (validar afiliado antes de encaminhar)\n\n"
