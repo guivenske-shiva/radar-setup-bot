@@ -7,8 +7,10 @@ TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
+# Modelo Gemini (se precisar trocar no futuro, mude só esta linha)
+GEMINI_MODEL = "gemini-2.0-flash"
+
 FEEDS = [
-    # Adicione aqui feeds RSS de tecnologia/ofertas que você validar
     "https://www.adrenaline.com.br/feed/",
 ]
 
@@ -34,17 +36,21 @@ def save_seen(seen):
 
 def summarize_with_gemini(title, link):
     url = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+        f"https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{GEMINI_MODEL}:generateContent"
     )
+    headers = {
+        "Content-Type": "application/json",
+        "x-goog-api-key": GEMINI_API_KEY,
+    }
     prompt = (
-        "Você é um curador de ofertas de Setup, Home Office e PC. "
+        "Você é um curador de ofertas e notícias de Setup, Home Office e PC. "
         "Reescreva este item em até 4 linhas diretas em português, sem exagero, "
         "com no máximo 2 emojis, destacando por que importa para quem monta setup. "
         f"Título: {title} | Link origem: {link}"
     )
     payload = {"contents": [{"parts": [{"text": prompt}]}]}
-    r = requests.post(url, json=payload, timeout=30)
+    r = requests.post(url, headers=headers, json=payload, timeout=30)
     r.raise_for_status()
     data = r.json()
     return data["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -80,7 +86,7 @@ def main():
             try:
                 copy = summarize_with_gemini(title, link)
             except Exception as e:
-                copy = f"{title}\n(Fallback sem IA: {e})"
+                copy = f"{title}\n(Fallback sem IA: erro {type(e).__name__})"
 
             msg = (
                 "RASCUNHO SETUP (validar afiliado antes de encaminhar)\n\n"
