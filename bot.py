@@ -7,7 +7,6 @@ TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
-# Modelo Gemini (se precisar trocar no futuro, mude só esta linha)
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 FEEDS = [
@@ -44,12 +43,19 @@ def summarize_with_gemini(title, link):
         "x-goog-api-key": GEMINI_API_KEY,
     }
     prompt = (
-        "Você é um curador de ofertas e notícias de Setup, Home Office e PC. "
+        "Você é um curador de ofertas e novidades de Setup, Home Office e PC. "
         "Reescreva este item em até 4 linhas diretas em português, sem exagero, "
-        "com no máximo 2 emojis, destacando por que importa para quem monta setup. "
-        f"Título: {title} | Link origem: {link}"
+        "com no máximo 2 emojis, destacando o benefício ou impacto para quem monta setup. "
+        "Finalize sempre a última frase de forma completa.\n\n"
+        f"Título: {title}\nLink origem: {link}"
     )
-    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "maxOutputTokens": 300,
+            "temperature": 0.7,
+        },
+    }
     r = requests.post(url, headers=headers, json=payload, timeout=30)
     if not r.ok:
         raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
