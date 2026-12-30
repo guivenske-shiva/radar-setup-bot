@@ -15,6 +15,8 @@
       --accent: #38bdf8;
       --btn: #22c55e;
       --btn-text: #052e16;
+      --btn-amazon: #f59e0b;
+      --btn-amazon-text: #111827;
     }
     * {
       box-sizing: border-box;
@@ -88,6 +90,11 @@
       color: var(--muted);
       margin-bottom: 20px;
     }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
     .btn {
       display: inline-block;
       width: 100%;
@@ -103,6 +110,10 @@
     }
     .btn:hover {
       filter: brightness(1.08);
+    }
+    .btn-amazon {
+      background: var(--btn-amazon);
+      color: var(--btn-amazon-text);
     }
     section h3 {
       font-size: 1.15rem;
@@ -152,72 +163,4 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">CURADORIA AUTOMATIZADA</span>
-      <h1>Radar Setup</h1>
-      <p>Achados selecionados e alertas de hardware para Setup, PC e Home Office — direto ao ponto e sem spam.</p>
-    </header>
-
-    <section class="grid">
-      <div class="card">
-        <div>
-          <h2>Suporte Articulado North Bayou NB F80</h2>
-          <p>Pistão a gás para monitores de 17" a 30" (até 9 kg). Libera a base original da mesa e organiza os cabos.</p>
-        </div>
-        <a class="btn" href="https://meli.la/27MaYHm" target="_blank" rel="noopener">Ver oferta no Mercado Livre</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <h2>Mouse Sem Fio Attack Shark X11</h2>
-          <p>Apenas 63 g, sensor PAW3311 (22.000 DPI), Tri-Mode (2.4 GHz, Bluetooth e cabo) com base de carregamento magnética.</p>
-        </div>
-        <a class="btn" href="https://meli.la/2oYUTv4" target="_blank" rel="noopener">Ver oferta no Mercado Livre</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <h2>Suporte de Mesa ELG F80N</h2>
-          <p>Pistão a gás para telas de 17" a 35" com rotação 360°, ajuste sem ferramentas e garantia nacional ELG.</p>
-        </div>
-        <a class="btn" href="https://meli.la/11yqHTB" target="_blank" rel="noopener">Ver oferta no Mercado Livre</a>
-      </div>
-    </section>
-
-    <section>
-      <h3>Últimos alertas do radar</h3>
-      <div id="radar-feed">
-        <!-- AUTO_POSTS -->
-        <div class="feed-item">
-          <strong>ASUS recua após recomendar a aposentadoria de 239 modelos de notebooks por falha de segurança</strong>
-          <p>ASUS desiste de aposentar 239 modelos após falha de segurança. Mais tranquilidade para manter sua máquina funcionando. 💻🛠️</p>
-          <a href="https://www.hardware.com.br/tecnologia/asus-aposentadoria-de-239-notebooks/" target="_blank" rel="noopener">Ver fonte completa</a>
-        </div>
-        <div class="feed-item">
-          <strong>Melhor monitor Alienware em 2027: qual modelo escolher?</strong>
-          <p>Descubra qual monitor Alienware ideal para o seu setup em 2027 e garanta máxima imersão nos jogos. 🖥️✨</p>
-          <a href="https://tecnoblog.net/guias/melhor-monitor-alienware/" target="_blank" rel="noopener">Ver fonte completa</a>
-        </div>
-        <div class="feed-item">
-          <strong>Software da Intel pode gravar 11,5 GB de dados por dia no seu SSD sem você perceber</strong>
-          <p>Cuidado com o software da Intel: ele pode desgastar seu SSD gravando 11,5 GB de dados por dia em segundo plano. Desative para aumentar a vida útil do seu setup! ⚠️💻</p>
-          <a href="https://www.adrenaline.com.br/intel/intel-computing-improvement-program-11-5-gb-por-dia-ssd/" target="_blank" rel="noopener">Ver fonte completa</a>
-        </div>
-        <div class="feed-item">
-          <strong>realme 17 Ultra terá tela de 185 Hz e capinha com cooler integrado</strong>
-          <p>O novo realme 17 Ultra traz tela de 185 Hz e capa com cooler, garant</p>
-          <a href="https://www.adrenaline.com.br/mobile/realme-17-ultra-tela-185-hz-capinha-cooler-integrado/" target="_blank" rel="noopener">Ver fonte completa</a>
-        </div>
-        <div class="feed-item">
-          <p>As próximas notícias e alertas de hardware filtrados pelo bot aparecerão aqui automaticamente.</p>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p>Links comissionados sem custo extra para você. Curadoria independente.</p>
-    </footer>
-  </div>
-</body>
-</html>
+  <div
