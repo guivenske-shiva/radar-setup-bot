@@ -20,6 +20,8 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 FEEDS = [
     "https://www.adrenaline.com.br/feed/",
+    "https://tecnoblog.net/feed/",
+    "https://www.hardware.com.br/feed/",
 ]
 
 # Palavras de hardware/setup exigidas no TÍTULO (evita jogos falando "suporte a 120 FPS")
