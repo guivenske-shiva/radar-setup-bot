@@ -35,6 +35,7 @@ BLACKLIST = [
     "emulador", "ps3", "ps4", "ps5", "xbox", "nintendo", "switch",
     "jogo", "game", "gameplay", "trailer", "patch", "dlc", "filme",
     "série", "netflix", "steam", "epic games", "killzone", "resident evil",
+    "smartphone", "celular", "iphone", "samsung", "xiaomi", "realme", "motorola",
 ]
 
 SEEN_FILE = "enviados.json"
